@@ -1,0 +1,15 @@
+services:
+  n8n-main:
+    image: n8nio/n8n:3.7.6
+    environment: [EXECUTIONS_MODE=queue, DB_TYPE=postgresdb, QUEUE_BULL_REDIS_HOST=redis]
+    ports: ["5678:5678"]
+  n8n-worker:
+    image: n8nio/n8n:3.7.6
+    command: worker --concurrency=10
+    environment: [EXECUTIONS_MODE=queue, DB_TYPE=postgresdb, QUEUE_BULL_REDIS_HOST=redis]
+  n8n-runner:
+    image: n8nio/runners:3.7.6
+  postgres:
+    image: postgres:18
+  redis:
+    image: redis:8.2
